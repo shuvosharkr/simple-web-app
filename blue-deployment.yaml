@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: simple-web-app
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: simple-web-app
+        version: v1
+    spec:
+      containers:
+      - name: simple-web-app
+        image: shuvosarkar19/simple-web-app:v1
+        ports:
+        - containerPort: 3000
